@@ -1,6 +1,6 @@
 # 在 GitHub 网页维护 Featured
 
-你只需要 GitHub 账号和这个内容仓库的写入权限。以下操作更新预览数据，不更新已上线论坛。
+你只需要 GitHub 账号和这个内容仓库的写入权限。以下操作针对 `content/live`，发布成功后会更新接入正式数据地址的论坛首页。仅测试时改 `content/preview`，它不会覆盖正式目录。
 
 ## 第一次：邀请运营
 
@@ -10,11 +10,11 @@
 
 ## 修改标题、目标链接
 
-1. 打开 [content/preview](https://github.com/fnalways/olares-community-content/tree/main/content/preview)。每个 `.yml` 文件是一张卡片。
+1. 打开 [content/live](https://github.com/fnalways/olares-community-content/tree/main/content/live)。每个 `.yml` 文件是一张卡片。
 2. 打开文件，点右上角铅笔 **Edit this file**。
 3. 修改 `title` 或 `url` 后面的引号内容，保留字段名和冒号。中文英文均可。URL 必须完整，以 `https://` 开头。
 4. 点击 **Commit changes**，填写简短说明，提交到 `main`。如果界面要求 Pull request，创建并合并该请求。
-5. 打开 **Actions**，等待对应提交的 **Validate and publish preview content** 成功，再刷新论坛预览页。
+5. 打开 **Actions**，等待对应提交的 **Validate and publish Featured content** 成功，再刷新论坛首页。
 
 不要只改主题仓库 `settings.yml` 的默认卡片。这个预览版读取本内容仓库。
 
@@ -32,17 +32,17 @@
 
 1. 先上传封面。
 2. 打开 [卡片模板](../templates/card.yml)，复制内容。
-3. 在 `content/preview` 点 **Add file → Create new file**，文件名例如 `new-guide.yml`。不要用 `README.md` 当卡片。
+3. 在 `content/live` 点 **Add file → Create new file**，文件名例如 `new-guide.yml`。不要用 `README.md` 当卡片。
 4. 粘贴模板，填写标题、链接、封面路径。保持 `image_alt` 和 `discussion_url` 字段，即使值是空字符串 `""`。
-5. `published: false` 是保存但不上架；准备好展示时改成 `true`。这里发布到的是预览数据。
-6. 提交，等 Actions 变绿，然后刷新预览。
+5. `published: false` 是保存但不上架；准备好展示时改成 `true`。这里发布到的是正式数据。
+6. 提交，等 Actions 变绿，然后刷新首页。
 
 字段固定为英文，标题与图片说明可用任何语言。字符串放在英文双引号内；文字包含双引号时写成 `\"`。不要用中文引号代替外层引号。
 
 ## 排序、下架、恢复
 
 - 排序：修改 `position`，数字越小越靠前。10、20、30 方便以后插入 15。相同数字按文件名排序。
-- 下架：把 `published: true` 改成 `published: false` 并提交。发布成功后，新打开或刷新的论坛预览页不再显示该卡片。
+- 下架：把 `published: true` 改成 `published: false` 并提交。发布成功后，新打开或刷新的论坛首页不再显示该卡片。
 - 恢复：改回 `published: true`。卡片和封面保留。
 - 下架全部卡片：全部改成 `false`，首页不会回退显示旧设置里的卡片。
 
@@ -64,16 +64,18 @@ discussion_url: "/t/lares-an-ai-assistant-that-works-inside-your-olares/128"
 
 ## 提交后没变化
 
-1. 先确认修改的是本仓库 `main` 上的 `content/preview`，不是自己的未合并分支。
+1. 先确认修改的是本仓库 `main` 上的 `content/live`，不是自己的未合并分支。
 2. 在 Actions 看对应提交是否成功。红色时进入 `build` 作业，展开 `npm run verify`；错误会指出文件与字段。检查失败保留上一次发布，不会发布一半内容。
-3. 等待 数据发布和缓存更新，通常需要几分钟，然后刷新论坛预览页。
-4. [直接打开预览 JSON](https://raw.githubusercontent.com/fnalways/olares-community-content/preview-data/featured.json) 检查是否包含新标题。`source_commit` 对应最近成功发布的 GitHub 提交，可用来确认是不是新版本。
-5. JSON 已更新但论坛没变化时，由负责主题的人核对预览组件的 `featured_source: github` 和数据地址。无需更改线上主题。
+3. 等待 数据发布和缓存更新，通常需要几分钟，然后刷新论坛首页。
+4. [直接打开正式 JSON](https://raw.githubusercontent.com/fnalways/olares-community-content/live-data/featured.json) 检查是否包含新标题。`source_commit` 对应最近成功发布的 GitHub 提交，可用来确认是不是新版本。
+5. JSON 已更新但论坛没变化时，由负责主题的人核对正式组件的 `featured_source: github` 和数据地址。日常内容更新不需要更新组件代码。
 
 误改内容时，在 GitHub 文件的 **History** 查看旧版本，把需要恢复的内容复制回编辑器，再提交一次。
 
-## 当前状态和边界
+## 正式与预览分开
 
-只有 `preview-data` 分支上的 `featured.json`，没有生产 feed。更新这里不会影响现在线上主题。未来正式接入需另行配置，不会因为运营提交自动上线组件。
+正式首页读取 `live-data/featured.json`，它来自 `content/live`。测试数据读取 `preview-data/featured.json`，它来自 `content/preview`。不要直接修改自动生成的发布分支，下一次发布会覆盖手动修改。
+
+每次提交分别运行 `Validate and publish live` 与 `Validate and publish preview`。正式作业成功才更新正式数据；另一路失败不阻止已经验证通过的这一路。提交内容不更新组件代码。
 
 这个仓库和 预览数据是公开的。“未发布”只是从展示数据中过滤，不是保密存储。下架内容仍可能出现在 Git 历史中。不会生成论坛帖子、通知或文章详情页。

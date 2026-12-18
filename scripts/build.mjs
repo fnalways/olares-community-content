@@ -4,10 +4,12 @@ import { fileURLToPath } from 'node:url';
 import { readCards, makeFeed } from './content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const output = path.join(root, '_site');
-const base = 'https://raw.githubusercontent.com/fnalways/olares-community-content/preview-data/';
+const channel = process.env.FEATURED_CHANNEL || 'preview';
+if (!['preview', 'live'].includes(channel)) throw new Error('FEATURED_CHANNEL must be preview or live');
+const output = path.join(root, '_site', channel);
+const base = `https://raw.githubusercontent.com/fnalways/olares-community-content/${channel}-data/`;
 // Validate before replacing generated output. A failed CI run never deploys.
-const cards = readCards(path.join(root, 'content/preview'), root);
+const cards = readCards(path.join(root, 'content', channel), root);
 const feed = makeFeed(cards, base);
 feed.source_commit = process.env.GITHUB_SHA || null;
 const json = JSON.stringify(feed, null, 2) + '\n';
@@ -18,4 +20,4 @@ for (const card of cards.filter(c => c.published)) {
   fs.copyFileSync(path.join(root, card.cover), path.join(output, card.cover));
 }
 fs.writeFileSync(path.join(output, 'featured.json'), json);
-console.log(`Validated ${cards.length} cards. Published ${feed.cards.length} to preview-data/featured.json. No production feed is generated.`);
+console.log(`Validated ${cards.length} cards. Published ${feed.cards.length} to ${channel}-data/featured.json.`);

@@ -1,4 +1,4 @@
-name: Validate and publish preview content
+name: Validate and publish Featured content
 on:
   push:
     branches: [main]
@@ -7,47 +7,51 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: featured-preview-${{ github.ref }}
+  group: featured-content-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  build:
+  publish:
+    name: Validate and publish ${{ matrix.channel }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [preview, live]
+    env:
+      FEATURED_CHANNEL: ${{ matrix.channel }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: source
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: source/package-lock.json
       - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: source
       - run: npm run verify
+        working-directory: source
       - uses: actions/upload-artifact@v4
+        with:
+          name: validated-${{ matrix.channel }}-data
+          path: source/_site/${{ matrix.channel }}
+      - uses: actions/checkout@v4
         if: github.event_name != 'pull_request'
         with:
-          name: validated-preview-data
-          path: _site
-  publish:
-    if: github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: preview-data
+          ref: ${{ matrix.channel }}-data
           path: published
-      - uses: actions/download-artifact@v4
-        with:
-          name: validated-preview-data
-          path: data
-      - name: Publish preview branch only
+      - name: Publish validated content
+        if: github.event_name != 'pull_request'
         run: |
-          rsync -a --delete --exclude=.git data/ published/
+          rsync -a --delete --exclude=.git "source/_site/${FEATURED_CHANNEL}/" published/
           cd published
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Publish preview from ${GITHUB_SHA}"
-            git push origin HEAD:preview-data
+            git commit -m "Publish ${FEATURED_CHANNEL} from ${GITHUB_SHA}"
+            git push origin "HEAD:${FEATURED_CHANNEL}-data"
           fi

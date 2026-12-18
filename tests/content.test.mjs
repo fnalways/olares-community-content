@@ -11,7 +11,7 @@ after(() => fs.rmSync(root, { recursive: true, force: true }));
 const good = () => ({ title: 'Guide', url: 'https://www.olares.com/docs/?utm_source=forum', cover: 'images/lares-guide.png', image_alt: '', discussion_url: '', position: 10, published: true });
 
 test('repository content validates without requiring specific sample cards', () => {
- assert.doesNotThrow(() => readCards('content/preview', process.cwd()));
+ assert.doesNotThrow(() => readCards(`content/${process.env.FEATURED_CHANNEL || 'preview'}`, process.cwd()));
 });
 test('publishing filters drafts, orders cards and builds absolute image URLs', () => {
  const result = makeFeed([good(), { ...good(), title: 'Draft', published: false }, { ...good(), title: 'First', position: 1 }], 'https://raw.githubusercontent.com/fnalways/olares-community-content/preview-data/');

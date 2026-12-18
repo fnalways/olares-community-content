@@ -1,4 +1,4 @@
-# Copy this file into content/preview/your-card-name.yml.
+# Copy this file into content/live/your-card-name.yml.
 # Upload your cover into images/ first. Keep field names in English.
 title: "Your card title"
 url: "https://www.olares.com/blog/"
@@ -8,5 +8,5 @@ image_alt: ""
 discussion_url: ""
 # Smaller numbers appear first.
 position: 40
-# Change to true when ready for the preview feed.
+# Change to true when ready for the live homepage. For a test, copy into content/preview/ instead.
 published: false
