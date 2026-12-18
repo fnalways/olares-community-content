@@ -39,19 +39,19 @@ published: true
 ## 预览数据地址
 
 ```text
-https://fnalways.github.io/olares-community-content/preview/featured.json
+https://raw.githubusercontent.com/fnalways/olares-community-content/preview-data/featured.json
 ```
 
-数据和封面由 GitHub Pages 托管。运营不用修改此地址，也不用每次更新 Discourse 组件。组件代码在另一个仓库，内容修改不会触发组件代码更新。
+数据和封面由 GitHub 托管，自动发布到 `preview-data` 分支。运营不用修改此地址，也不用每次更新 Discourse 组件。组件代码在另一个仓库，内容修改不会触发组件代码更新。
 
 ## 公开范围
 
-这是公开仓库。配置、封面、未发布配置和 Git 历史都公开；不要放保密草稿或账号密钥。下架只停止首页展示，不会删除 Git 历史。构建只把 `published: true` 的卡片和所需图片放入 Pages 发布目录。
+这是公开仓库。配置、封面、未发布配置和 Git 历史都公开；不要放保密草稿或账号密钥。下架只停止首页展示，不会删除 Git 历史。构建只把 `published: true` 的卡片和所需图片放入 预览发布分支。
 
 不会生成论坛帖子或公开文章详情页。公开仓库文件与首页卡片仍可能被搜索引擎发现。这里的“预览”指未关联线上主题，不表示数据私密。
 
 ## 维护者
 
-`npm ci && npm run verify` 校验 YAML、链接、图片、排序与发布状态，然后输出 `_site/preview/featured.json`。GitHub Actions 只有校验通过才发布 Pages。Pull request 只检查，不发布。
+`npm ci && npm run verify` 校验 YAML、链接、图片、排序与发布状态，然后输出 `_site/featured.json`。GitHub Actions 只有校验通过才更新 `preview-data` 分支。Pull request 只检查，不发布。
 
 此仓库不含 Discourse API key、GitHub 写入 token 或论坛部署脚本。生产论坛接入需要另行决定和操作。

@@ -14,10 +14,10 @@ test('repository content validates without requiring specific sample cards', () 
  assert.doesNotThrow(() => readCards('content/preview', process.cwd()));
 });
 test('publishing filters drafts, orders cards and builds absolute image URLs', () => {
- const result = makeFeed([good(), { ...good(), title: 'Draft', published: false }, { ...good(), title: 'First', position: 1 }], 'https://fnalways.github.io/olares-community-content/preview/');
+ const result = makeFeed([good(), { ...good(), title: 'Draft', published: false }, { ...good(), title: 'First', position: 1 }], 'https://raw.githubusercontent.com/fnalways/olares-community-content/preview-data/');
  assert.deepEqual(result.cards.map(c => c.title), ['First', 'Guide']);
  assert.equal(result.cards[0].discussion_url, '');
- assert.equal(result.cards[0].image, 'https://fnalways.github.io/olares-community-content/preview/images/lares-guide.png');
+ assert.equal(result.cards[0].image, 'https://raw.githubusercontent.com/fnalways/olares-community-content/preview-data/images/lares-guide.png');
  assert.match(result.cards[0].url, /utm_source=forum/);
  assert.deepEqual(makeFeed([], 'https://example.com/'), { version: 1, cards: [] });
 });

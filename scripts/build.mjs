@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readCards, makeFeed } from './content.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const output = path.join(root, '_site');
+const base = 'https://raw.githubusercontent.com/fnalways/olares-community-content/preview-data/';
+// Validate before replacing generated output. A failed CI run never deploys.
+const cards = readCards(path.join(root, 'content/preview'), root);
+const feed = makeFeed(cards, base);
+fs.rmSync(output, { recursive: true, force: true });
+fs.mkdirSync(path.join(output, 'images'), { recursive: true });
+for (const card of cards.filter(c => c.published)) {
+  fs.copyFileSync(path.join(root, card.cover), path.join(output, card.cover));
+}
+fs.writeFileSync(path.join(output, 'featured.json'), JSON.stringify(feed, null, 2) + '\n');
+console.log(`Validated ${cards.length} cards. Published ${feed.cards.length} to preview-data/featured.json. No production feed is generated.`);
