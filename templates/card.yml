@@ -1,0 +1,12 @@
+# Copy this file into content/preview/your-card-name.yml.
+# Upload your cover into images/ first. Keep field names in English.
+title: "Your card title"
+url: "https://www.olares.com/blog/"
+cover: "images/olares-update.webp"
+image_alt: ""
+# Optional. Leave empty to hide Join the discussion.
+discussion_url: ""
+# Smaller numbers appear first.
+position: 40
+# Change to true when ready for the preview feed.
+published: false

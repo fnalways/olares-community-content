@@ -1,0 +1,12 @@
+{
+  "name": "olares-community-content",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "verify": "npm test && npm run build"
+  },
+  "dependencies": { "yaml": "^2.8.0" }
+}
