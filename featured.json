@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "title": "Manage Olares with Lares",
+      "url": "https://www.youtube.com/watch?v=oYmYoLPng2o",
+      "image": "https://raw.githubusercontent.com/fnalways/olares-community-content/live-data/images/lares-video.jpg",
+      "image_alt": "",
+      "discussion_url": "/t/lares-an-ai-assistant-that-works-inside-your-olares/128",
+      "position": 10,
+      "published": true
+    },
+    {
+      "title": "Olares 1.12.8: Apps on your phone",
+      "url": "https://www.olares.com/blog/olares-1-12-8/",
+      "image": "https://raw.githubusercontent.com/fnalways/olares-community-content/live-data/images/olares-update.webp",
+      "image_alt": "",
+      "discussion_url": "",
+      "position": 20,
+      "published": true
+    },
+    {
+      "title": "Get started with Lares",
+      "url": "https://www.olares.com/docs/use-cases/lares",
+      "image": "https://raw.githubusercontent.com/fnalways/olares-community-content/live-data/images/lares-guide.png",
+      "image_alt": "",
+      "discussion_url": "",
+      "position": 30,
+      "published": true
+    }
+  ],
+  "source_commit": null
+}
