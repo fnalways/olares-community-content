@@ -67,7 +67,7 @@ discussion_url: "/t/lares-an-ai-assistant-that-works-inside-your-olares/128"
 1. 先确认修改的是本仓库 `main` 上的 `content/preview`，不是自己的未合并分支。
 2. 在 Actions 看对应提交是否成功。红色时进入 `build` 作业，展开 `npm run verify`；错误会指出文件与字段。检查失败保留上一次发布，不会发布一半内容。
 3. 等待 数据发布和缓存更新，通常需要几分钟，然后刷新论坛预览页。
-4. [直接打开预览 JSON](https://raw.githubusercontent.com/fnalways/olares-community-content/preview-data/featured.json) 检查是否包含新标题。
+4. [直接打开预览 JSON](https://raw.githubusercontent.com/fnalways/olares-community-content/preview-data/featured.json) 检查是否包含新标题。`source_commit` 对应最近成功发布的 GitHub 提交，可用来确认是不是新版本。
 5. JSON 已更新但论坛没变化时，由负责主题的人核对预览组件的 `featured_source: github` 和数据地址。无需更改线上主题。
 
 误改内容时，在 GitHub 文件的 **History** 查看旧版本，把需要恢复的内容复制回编辑器，再提交一次。

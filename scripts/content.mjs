@@ -26,7 +26,7 @@ export function validateCard(card, filename, root) {
   if (typeof card.title !== 'string' || !card.title.trim() || card.title.length > 180) fail('title must contain 1–180 characters');
   if (!httpsUrl(card.url) || card.url.length > 2048) fail('url must be a complete HTTPS address without spaces or credentials');
   if (typeof card.image_alt !== 'string' || card.image_alt.length > 250) fail('image_alt must be text, at most 250 characters');
-  if (!validDiscussion(card.discussion_url)) fail('discussion_url must be empty or an Olares public topic URL/path without query parameters');
+  if (!validDiscussion(card.discussion_url) || card.discussion_url.length > 2048) fail('discussion_url must be empty or an Olares public topic URL/path without query parameters');
   if (!Number.isInteger(card.position) || card.position < 0 || card.position > 9999) fail('position must be a whole number from 0 to 9999');
   if (typeof card.published !== 'boolean') fail('published must be true or false, without quotes');
   if (typeof card.cover !== 'string' || !/^images\/[a-zA-Z0-9][a-zA-Z0-9_-]*\.(?:png|jpg|jpeg|webp)$/.test(card.cover)) fail('cover must be images/filename.png, .jpg, .jpeg or .webp (no spaces)');
