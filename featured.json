@@ -2,6 +2,15 @@
   "version": 1,
   "cards": [
     {
+      "title": "Lares 0.27.0: Creative apps at your command",
+      "url": "https://www.olares.com/blog/lares-0-27-0/",
+      "image": "https://raw.githubusercontent.com/fnalways/olares-community-content/live-data/images/lares-0-27-0-v7_social.webp",
+      "image_alt": "",
+      "discussion_url": "",
+      "position": 5,
+      "published": true
+    },
+    {
       "title": "Manage Olares with Lares",
       "url": "https://www.youtube.com/watch?v=oYmYoLPng2o",
       "image": "https://raw.githubusercontent.com/fnalways/olares-community-content/live-data/images/lares-video.jpg",
@@ -29,5 +38,5 @@
       "published": true
     }
   ],
-  "source_commit": "40eeb0a49d90824063cf3ea43d0af9f2f29b96a3"
+  "source_commit": "8401db625c7295b37cd0149f78564bc450824f53"
 }
