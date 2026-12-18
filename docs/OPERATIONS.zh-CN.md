@@ -16,7 +16,7 @@
 4. 点击 **Commit changes**，填写简短说明，提交到 `main`。如果界面要求 Pull request，创建并合并该请求。
 5. 打开 **Actions**，等待对应提交的 **Validate and publish Featured content** 成功，再刷新论坛首页。
 
-不要只改主题仓库 `settings.yml` 的默认卡片。这个预览版读取本内容仓库。
+不要只改主题仓库 `settings.yml` 的默认卡片。当前 GitHub 内容模式读取本内容仓库。
 
 ## 上传或替换封面
 
@@ -65,8 +65,8 @@ discussion_url: "/t/lares-an-ai-assistant-that-works-inside-your-olares/128"
 ## 提交后没变化
 
 1. 先确认修改的是本仓库 `main` 上的 `content/live`，不是自己的未合并分支。
-2. 在 Actions 看对应提交是否成功。红色时进入 `build` 作业，展开 `npm run verify`；错误会指出文件与字段。检查失败保留上一次发布，不会发布一半内容。
-3. 等待 数据发布和缓存更新，通常需要几分钟，然后刷新论坛首页。
+2. 在 Actions 看对应提交是否成功。红色时进入 `Validate and publish live` 作业，展开 `npm run verify`；错误会指出文件与字段。检查失败保留上一次发布，不会发布一半内容。
+3. 等待数据发布和缓存更新，通常需要几分钟，然后刷新论坛首页。
 4. [直接打开正式 JSON](https://raw.githubusercontent.com/fnalways/olares-community-content/live-data/featured.json) 检查是否包含新标题。`source_commit` 对应最近成功发布的 GitHub 提交，可用来确认是不是新版本。
 5. JSON 已更新但论坛没变化时，由负责主题的人核对正式组件的 `featured_source: github` 和数据地址。日常内容更新不需要更新组件代码。
 
@@ -78,4 +78,4 @@ discussion_url: "/t/lares-an-ai-assistant-that-works-inside-your-olares/128"
 
 每次提交分别运行 `Validate and publish live` 与 `Validate and publish preview`。正式作业成功才更新正式数据；另一路失败不阻止已经验证通过的这一路。提交内容不更新组件代码。
 
-这个仓库和 预览数据是公开的。“未发布”只是从展示数据中过滤，不是保密存储。下架内容仍可能出现在 Git 历史中。不会生成论坛帖子、通知或文章详情页。
+这个仓库及正式、预览数据都是公开的。“未发布”只是从展示数据中过滤，不是保密存储。下架内容仍可能出现在 Git 历史中。不会生成论坛帖子、通知或文章详情页。
